@@ -359,6 +359,9 @@ pub(crate) fn picker(ui: &mut egui::Ui, popup: Id, c: &mut [u8; 4], alpha: bool,
         {
             *none = !*none;
             changed = true;
+            if close_on_pick {
+                egui::Popup::close_all(ui.ctx());
+            }
         }
     });
     }
