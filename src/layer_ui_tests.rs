@@ -440,6 +440,7 @@ fn choosing_no_stroke_colour_closes_the_picker() {
     nodes_after(&ctx, &mut app, tall, vec![Event::PointerMoved(at)]);
     nodes_after(&ctx, &mut app, tall, vec![button(at, true)]);
     nodes_after(&ctx, &mut app, tall, vec![button(at, false)]);
+    assert_eq!(crate::colour::picking(&ctx), None, "the closing frame gives the stage back at once");
     for _ in 0..3 {
         nodes = nodes_after(&ctx, &mut app, tall, Vec::new());
     }
